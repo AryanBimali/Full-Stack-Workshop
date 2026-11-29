@@ -1,3 +1,32 @@
+<?php
+	$courses = [
+	    [
+	        "title" => "Learn HTML",
+	        "description" => "Learn how to structure web pages using HTML elements, headings, paragraphs, links, images and forms.",
+	        "image" => "images/Html_Logo.png",
+	        "alt" => "HTML logo",
+	        "category" => "HTML - The foundation of web development.",
+	        "level" => "Beginner"
+	    ],
+	    [
+	        "title" => "Learn CSS",
+	        "description" => "Discover how to style websites using colors, fonts, layouts, Flexbox, Grid and responsive design.",
+	        "image" => "images/Css_Logo.png",
+	        "alt" => "CSS logo",
+	        "category" => "CSS - Design and style beautiful websites.",
+	        "level" => "Intermediate"
+	    ],
+	    [
+	        "title" => "Learn JavaScript",
+	        "description" => "Understand programming fundamentals and learn how to add interactive features to websites using JavaScript.",
+	        "image" => "images/Js_Logo.png",
+	        "alt" => "JavaScript logo",
+	        "category" => "JavaScript - Make websites interactive.",
+	        "level" => "Advanced"
+	    ]
+	];
+?>
+
 <!DOCTYPE html>
 <html>
 
@@ -30,33 +59,17 @@
 			<h2>Our Courses</h2>
 			<p>Explore our beginner-friendly courses and develop essential technical skills.</p>
 
-			<article>
-				<h3>Learn Html</h3>
-				<figure>
-					<img src="images/Html_Logo.png" alt="Html Logo" width="80">
-					<figcaption>HTML - The foundation of web development.</figcaption>
-				</figure>
-				<p>Learn how to structure web pages using HTML elements, headings, paragraphs, links, images and forms.</p>
-			</article>
+			<?php foreach ($courses as $course): ?> 
+				<article>
+					<h3><?= $course["title"] ?></h3>
+					<figure>
+						<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width = "80">
+						<figcaption><?= $course["category"] ?></figcaption> 
+					</figure>  
+					<p><?= $course["description"] ?></p>					
+				</article>
+			<?php endforeach; ?>
 
-			<article>
-				<h3>Learn Css</h3>
-				<figure>
-					<img src="images/Css_Logo.png" alt="Css Logo" width="80">
-					<figcaption>CSS - Design and style beautiful websites.</figcaption>
-				</figure>
-				<p>Discover how to style websites using colors, fonts, layouts, Flexbox, Grid and responsive design.</p>
-			</article>
-
-			<article>
-				<h3>Learn JavaScript</h3>
-				<figure>
-					<img src="images/Js_Logo.png" alt="JavaScript Logo" width="80">
-					<figcaption>JavaScript - Make websites interactive.</figcaption>
-				</figure>
-				<p>Understand programming fundamentals and learn how to add interactive features to websites using JavaScript.
-				</p>
-			</article>
 		</section>
 
 		<section id="resources">
