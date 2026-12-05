@@ -1,30 +1,45 @@
 <?php
+
+	require_once "functions.php";
+	
 	$courses = [
-	    [
-	        "title" => "Learn HTML",
-	        "description" => "Learn how to structure web pages using HTML elements, headings, paragraphs, links, images and forms.",
-	        "image" => "images/Html_Logo.png",
-	        "alt" => "HTML logo",
-	        "category" => "HTML - The foundation of web development.",
-	        "level" => "Beginner"
-	    ],
-	    [
-	        "title" => "Learn CSS",
-	        "description" => "Discover how to style websites using colors, fonts, layouts, Flexbox, Grid and responsive design.",
-	        "image" => "images/Css_Logo.png",
-	        "alt" => "CSS logo",
-	        "category" => "CSS - Design and style beautiful websites.",
-	        "level" => "Intermediate"
-	    ],
-	    [
-	        "title" => "Learn JavaScript",
-	        "description" => "Understand programming fundamentals and learn how to add interactive features to websites using JavaScript.",
-	        "image" => "images/Js_Logo.png",
-	        "alt" => "JavaScript logo",
-	        "category" => "JavaScript - Make websites interactive.",
-	        "level" => "Advanced"
-	    ]
+    [
+        "title" => "Learn HTML",
+        "description" => "Learn how to structure web pages using HTML elements, headings, paragraphs, links, images and forms.",
+        "image" => "images/Html_Logo.png",
+        "alt" => "HTML logo",
+        "category" => "HTML - The foundation of web development.",
+        "level" => "Beginner",
+        "length" => "6 weeks"
+    ],
+    [
+        "title" => "Learn CSS",
+        "description" => "Discover how to style websites using colors, fonts, layouts, Flexbox, Grid and responsive design.",
+        "image" => "images/Css_Logo.png",
+        "alt" => "CSS logo",
+        "category" => "CSS - Design and style beautiful websites.",
+        "level" => "Intermediate",
+        "length" => "8 weeks"
+    ],
+    [
+        "title" => "Learn JavaScript",
+        "description" => "Understand programming fundamentals and learn how to add interactive features to websites using JavaScript.",
+        "image" => "images/Js_Logo.png",
+        "alt" => "JavaScript logo",
+        "category" => "JavaScript - Make websites interactive.",
+        "level" => "Advanced",
+        "length" => "5 weeks"
+    ]
 	];
+
+	$beginnerCourses = getCoursesByLevel($courses, "Beginner");
+
+	$courseSummaries = getCourseSummaries($courses);
+
+	$totalWeeks = getTotalWeeks($courses);
+
+	require_once "functions.php";
+
 ?>
 
 <!DOCTYPE html>
@@ -46,7 +61,7 @@
 			<ul>
 				<li><a href="#">Home</a></li>
 				<li><a href="#courses">Courses</a></li>
-				<li><a href="#resources">Resourses</a></li>
+				<li><a href="#resources">Resources</a></li>
 				<li><a href="#multimedia">Multimedia</a></li>
 				<li><a href="#aside">Learn More</a></li>
 				<li><a href="#footer">About Us</a></li>
@@ -69,7 +84,36 @@
 					<p><?= $course["description"] ?></p>					
 				</article>
 			<?php endforeach; ?>
+		</section>
 
+		<section id="beginner">
+			<h2>Beginner Courses</h2>
+
+			<?php foreach ($beginnerCourses as $course): ?>
+				<article>
+					<h3><?= $course["title"] ?></h3>
+					<figure>
+						<img src="<?= $course["image"] ?>" alt="<?= $course["alt"] ?>" width="80">
+						<figcaption><?= $course["category"] ?></figcaption>
+					</figure>
+					<p><?= $course["description"] ?></p>
+				</article>
+			<?php endforeach; ?>
+		</section>
+
+		<section id="course-summary">
+			<h2>Courses at a Glance</h2>
+
+			<ul>
+				<?php foreach ($courseSummaries as $summary): ?>
+					<li><?= $summary ?></li>
+				<?php endforeach; ?>
+			</ul>
+		</section>
+
+		<section id="total-study">
+			<h2>Total Study Time</h2>
+			<p>Total study time: <?= formatDuration($totalWeeks) ?> </p>
 		</section>
 
 		<section id="resources">
