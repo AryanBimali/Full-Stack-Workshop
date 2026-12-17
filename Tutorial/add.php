@@ -1,4 +1,6 @@
 <?php
+require 'auth_check.php'; // sends logged out users to login
+
 require 'connect.php';
 
 $name = '';
