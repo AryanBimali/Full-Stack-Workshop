@@ -1,38 +1,37 @@
-```php
 <?php
-require 'connect.php';
+    require 'connect.php';
 
-$id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+    $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
-if ($id === false || $id < 1) {
+    if ($id === false || $id < 1) {
 
     header('Location: products.php');
     exit;
-}
+    }
 
-$stmt = $pdo->prepare('SELECT * FROM Products WHERE ProductID = ?');
-$stmt->execute([$id]);
+    $stmt = $pdo->prepare('SELECT * FROM Products WHERE ProductID = ?');
+    $stmt->execute([$id]);
 
-$product = $stmt->fetch();
+    $product = $stmt->fetch();
 
-if (!$product) {
+    if (! $product) {
     exit('Product not found.');
-}
+    }
 
-$name = $product['ProductName'];
-$price = $product['Price'];
-$error = '';
+    $name  = $product['ProductName'];
+    $price = $product['Price'];
+    $error = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $name = trim($_POST['name'] ?? '');
+    $name  = trim($_POST['name'] ?? '');
     $price = trim($_POST['price'] ?? '');
 
     if ($name === '' || mb_strlen($name) > 100) {
 
         $error = 'Enter a name of up to 100 characters.';
 
-    } elseif (!is_numeric($price) || $price < 0) {
+    } elseif (! is_numeric($price) || $price < 0) {
 
         $error = 'Enter a price of 0 or more.';
 
@@ -48,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: products.php');
         exit;
     }
-}
+    }
 ?>
 
 <!DOCTYPE html>
@@ -64,19 +63,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Edit product</h1>
 
     <?php if ($error): ?>
-        <p><?= htmlspecialchars($error) ?></p>
+        <p><?php echo htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <form method="post">
 
         <p>
             Name:
-            <input type="text" name="name" value="<?= htmlspecialchars($name) ?>">
+            <input type="text" name="name" value="<?php echo htmlspecialchars($name) ?>">
         </p>
 
         <p>
             Price:
-            <input type="text" name="price" value="<?= htmlspecialchars($price) ?>">
+            <input type="text" name="price" value="<?php echo htmlspecialchars($price) ?>">
         </p>
 
         <button type="submit">Save</button>
@@ -90,4 +89,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </body>
 
 </html>
-```

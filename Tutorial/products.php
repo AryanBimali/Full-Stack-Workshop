@@ -1,38 +1,38 @@
 <?php
-require 'connect.php';
+    require 'connect.php';
 
-$q = trim($_GET['q'] ?? '');
+    $q = trim($_GET['q'] ?? '');
 
-$search = '%' . $q . '%';
+    $search = '%' . $q . '%';
 
-$perPage = 10;
+    $perPage = 10;
 
-$count = $pdo->prepare(
+    $count = $pdo->prepare(
     'SELECT COUNT(*) FROM Products WHERE ProductName LIKE ?'
-);
+    );
 
-$count->execute([$search]);
+    $count->execute([$search]);
 
-$totalPages = max(1, (int) ceil($count->fetchColumn() / $perPage));
+    $totalPages = max(1, (int) ceil($count->fetchColumn() / $perPage));
 
-$page = (int) ($_GET['page'] ?? 1);
+    $page = (int) ($_GET['page'] ?? 1);
 
-$page = min(max(1, $page), $totalPages);
+    $page = min(max(1, $page), $totalPages);
 
-$offset = ($page - 1) * $perPage;
+    $offset = ($page - 1) * $perPage;
 
-$stmt = $pdo->prepare(
+    $stmt = $pdo->prepare(
     'SELECT * FROM Products WHERE ProductName LIKE ?
     ORDER BY ProductID LIMIT ? OFFSET ?'
-);
+    );
 
-$stmt->bindValue(1, $search);
-$stmt->bindValue(2, $perPage, PDO::PARAM_INT);
-$stmt->bindValue(3, $offset, PDO::PARAM_INT);
+    $stmt->bindValue(1, $search);
+    $stmt->bindValue(2, $perPage, PDO::PARAM_INT);
+    $stmt->bindValue(3, $offset, PDO::PARAM_INT);
 
-$stmt->execute();
+    $stmt->execute();
 
-$products = $stmt->fetchAll();
+    $products = $stmt->fetchAll();
 ?>
 
 <!DOCTYPE html>
@@ -53,13 +53,13 @@ $products = $stmt->fetchAll();
 
     <form method="get">
 
-        <input type="search" name="q" value="<?= htmlspecialchars($q) ?>">
+        <input type="search" name="q" value="<?php echo htmlspecialchars($q) ?>">
 
         <button type="submit">Search</button>
 
     </form>
 
-    <?php if (!$products): ?>
+    <?php if (! $products): ?>
         <p>No products found.</p>
     <?php endif; ?>
 
@@ -79,19 +79,19 @@ $products = $stmt->fetchAll();
                 <td>
                     <?php if ($row['ProductImage']): ?>
 
-                        <img src="uploads/<?= htmlspecialchars($row['ProductImage']) ?>"
-                             alt="<?= htmlspecialchars($row['ProductName']) ?>"
-                             width="80">
+                        <img src="uploads/<?php echo htmlspecialchars($row['ProductImage']) ?>"
+                        alt="<?php echo htmlspecialchars($row['ProductName']) ?>"
+                        width="80">
 
                     <?php endif; ?>
                 </td>
 
-                <td><?= htmlspecialchars($row['ProductName']) ?></td>
+                <td><?php echo htmlspecialchars($row['ProductName']) ?></td>
 
-                <td><?= htmlspecialchars($row['Price']) ?></td>
+                <td><?php echo htmlspecialchars($row['Price']) ?></td>
 
                 <td>
-                    <a href="delete.php?id=<?= (int) $row['ProductID'] ?>">Delete</a>
+                    <a href="delete.php?id=<?php echo (int) $row['ProductID'] ?>">Delete</a>
                 </td>
 
             </tr>
@@ -107,7 +107,7 @@ $products = $stmt->fetchAll();
 
             <?php $link = http_build_query(['q' => $q, 'page' => $i]); ?>
 
-            <a href="?<?= htmlspecialchars($link) ?>"><?= $i ?></a>
+            <a href="?<?php echo htmlspecialchars($link) ?>"><?php echo $i ?></a>
 
         <?php endfor; ?>
 

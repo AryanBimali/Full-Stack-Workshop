@@ -1,17 +1,17 @@
 <?php
-require 'connect.php';
+    require 'connect.php';
 
-$id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
+    $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
-if ($id === false || $id < 1) {
+    if ($id === false || $id < 1) {
 
     header('Location: products.php');
     exit;
-}
+    }
 
-$error = '';
+    $error = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     try {
 
@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $error = 'This product cannot be deleted. It may be in an order.';
     }
-}
+    }
 ?>
 
 <!DOCTYPE html>
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <body>
 
     <?php if ($error): ?>
-        <p><?= htmlspecialchars($error) ?></p>
+        <p><?php echo htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <p>Are you sure you want to delete this product?</p>

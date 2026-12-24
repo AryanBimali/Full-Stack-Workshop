@@ -1,13 +1,13 @@
 <?php
-require 'connect.php';
+    require 'connect.php';
 
-$name = '';
-$price = '';
-$error = '';
+    $name  = '';
+    $price = '';
+    $error = '';
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $name = trim($_POST['name'] ?? '');
+    $name  = trim($_POST['name'] ?? '');
     $price = trim($_POST['price'] ?? '');
     $image = null;
 
@@ -15,11 +15,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $error = 'Enter a name of up to 100 characters.';
 
-    } elseif (!is_numeric($price) || $price < 0) {
+    } elseif (! is_numeric($price) || $price < 0) {
 
         $error = 'Enter a price of 0 or more.';
 
-    } elseif (!empty($_FILES['image']['name'])) {
+    } elseif (! empty($_FILES['image']['name'])) {
 
         $file = $_FILES['image'];
 
@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if (
             $file['error'] !== UPLOAD_ERR_OK ||
-            !in_array($ext, $allowed) ||
+            ! in_array($ext, $allowed) ||
             $file['size'] > 2 * 1024 * 1024
         ) {
 
@@ -43,7 +43,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $target = __DIR__ . '/uploads/' . $image;
 
-            if (!move_uploaded_file($file['tmp_name'], $target)) {
+            if (! move_uploaded_file($file['tmp_name'], $target)) {
 
                 $error = 'The image could not be saved.';
             }
@@ -62,7 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: products.php');
         exit;
     }
-}
+    }
 ?>
 
 <!DOCTYPE html>
@@ -78,19 +78,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <h1>Add product</h1>
 
     <?php if ($error): ?>
-        <p><?= htmlspecialchars($error) ?></p>
+        <p><?php echo htmlspecialchars($error) ?></p>
     <?php endif; ?>
 
     <form method="post" enctype="multipart/form-data">
 
         <p>
             Name:
-            <input type="text" name="name" value="<?= htmlspecialchars($name) ?>">
+            <input type="text" name="name" value="<?php echo htmlspecialchars($name) ?>">
         </p>
 
         <p>
             Price:
-            <input type="text" name="price" value="<?= htmlspecialchars($price) ?>">
+            <input type="text" name="price" value="<?php echo htmlspecialchars($price) ?>">
         </p>
 
         <p>
