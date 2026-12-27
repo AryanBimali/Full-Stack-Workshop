@@ -1,0 +1,7 @@
+tutorial/config.php
+tutorial/uploads/*
+!tutorial/uploads/.gitkeep
+
+tutorial/vendor/ 
+tutorial/cache/* 
+!tutorial/cache/.gitkeep
