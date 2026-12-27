@@ -1,5 +1,6 @@
 <?php
 
+require 'auth_check.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -92,6 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <li><a href="index.php#aside">Learn More</a></li>
                 <li><a href="index.php#footer">About Us</a></li>
                 <li><a href="add.php">Add Course</a></li>
+                <li><a href="logout.php">Logout</a></li>
             </ul>
         </nav>
 

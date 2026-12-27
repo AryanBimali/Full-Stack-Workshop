@@ -1,5 +1,6 @@
 <?php
 
+require 'auth_check.php';
 require __DIR__ . '/connect.php';
 require __DIR__ . '/functions.php';
 
@@ -193,13 +194,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <p>Your Journey Towards Knowledge Starts Here.</p>
 
         <nav>
-            <a href="index.php">Home</a>
-            <a href="index.php#courses">Courses</a>
-            <a href="index.php#resources">Resources</a>
-            <a href="index.php#multimedia">Multimedia</a>
-            <a href="index.php#aside">Learn More</a>
-            <a href="index.php#footer">About Us</a>
-            <a href="add.php">Add Course</a>
+            <ul>
+                <li><a href="index.php">Home</a></li>
+                <li><a href="index.php#courses">Courses</a></li>
+                <li><a href="index.php#resources">Resources</a></li>
+                <li><a href="index.php#multimedia">Multimedia</a></li>
+                <li><a href="index.php#aside">Learn More</a></li>
+                <li><a href="index.php#footer">About Us</a></li>
+                <li><a href="add.php">Add Course</a></li>
+                <li><a href="logout.php">Logout</a></li>
+            </ul>
         </nav>
 
     </header>
