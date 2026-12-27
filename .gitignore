@@ -5,3 +5,11 @@ tutorial/uploads/*
 tutorial/vendor/ 
 tutorial/cache/* 
 !tutorial/cache/.gitkeep
+
+workshop/config.php
+workshop/uploads/*
+!workshop/uploads/.gitkeep
+
+workshop/vendor/ 
+workshop/cache/* 
+!workshop/cache/.gitkeep
